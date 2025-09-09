@@ -1,0 +1,6 @@
+﻿# Hospital-Management-System
+⚠️ Note: This project is still in the learning phase.  
+The code may contain extra comments written for my own understanding.  
+Once the project is complete, I will update this repository with a full description and documentation.
+
+

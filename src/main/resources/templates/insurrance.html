@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hospital Insurance Management Dashboard</title>
+    <!-- Tailwind CSS Import -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+          padding-top: 90px; /* Match the navbar height */
+        }
+
+                .hero-bg {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                }
+                .card-hover:hover {
+                    transform: translateY(-4px);
+                    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+                }
+                /* Scrollbar styling for table */
+                .overflow-x-auto::-webkit-scrollbar {
+                    height: 8px;
+                }
+                .overflow-x-auto::-webkit-scrollbar-track {
+                    background: #f1f1f1;
+                }
+                .overflow-x-auto::-webkit-scrollbar-thumb {
+                    background: #667eea;
+                    border-radius: 4px;
+                }
+                .overflow-x-auto::-webkit-scrollbar-thumb:hover {
+                    background: #764ba2;
+                }
+                        /* Universal Navbar CSS - navbar.css */
+
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin-top: 80px; /* Space for fixed navbar - IMPORTANT */
+            background: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        /* Universal Navbar Styles */
+        .universal-navbar {
+    background: #ffffff !important;   /* always white */
+    box-shadow: 0 2px 25px rgba(0, 0, 0, 0.15);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #1e3d6f;
+            transform: scale(1.05);
+        }
+
+        .logo::before {
+            content: "🏥";
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #2c5aa0;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover {
+            background: #2c5aa0;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link:hover::before {
+            width: 80%;
+        }
+
+        .nav-link.active {
+            background: #2c5aa0;
+            color: white;
+            box-shadow: 0 4px 15px rgba(44, 90, 160, 0.3);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-left: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: #2c5aa0;
+            border: 2px solid #2c5aa0;
+        }
+
+        .btn-login:hover {
+            background: #2c5aa0;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(44, 90, 160, 0.3);
+        }
+
+        .btn-register {
+            background: #28a745;
+            color: white;
+            border: 2px solid #28a745;
+        }
+
+        .btn-register:hover {
+            background: #218838;
+            border-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+            background: #2c5aa0;
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+            background: #2c5aa0;
+        }
+
+        /* Mobile Dropdown */
+        .nav-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+
+        .nav-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-content {
+            padding: 1rem 2rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .dropdown-section {
+            margin-bottom: 1rem;
+        }
+
+        .dropdown-section h4 {
+            color: #2c5aa0;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .dropdown-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dropdown-link {
+            color: #666;
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dropdown-link:hover {
+            background: #f8f9fa;
+            color: #2c5aa0;
+            transform: translateX(5px);
+        }
+
+        /* Loading Animation */
+        .navbar-loading {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .navbar-loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #2c5aa0, transparent);
+            animation: loading 1s infinite;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Scroll Effects */
+        .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.99) !important;
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                gap: 1rem;
+            }
+
+            .nav-link {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .auth-buttons {
+                margin-left: 0;
+                gap: 0.5rem;
+            }
+
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .nav-container {
+                padding: 1rem;
+            }
+
+            body {
+                margin-top: 70px;
+            }
+
+            .universal-navbar {
+                padding: 0.5rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .logo::before {
+                font-size: 1.5rem;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+            }
+
+            .btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+                text-align: center;
+            }
+
+            .dropdown-content {
+                padding: 1rem;
+            }
+
+            body {
+                margin-top: 65px;
+            }
+        }
+
+        /* Dark mode support (optional) */
+        @media (prefers-color-scheme: dark) {
+            .universal-navbar {
+                background: rgba(33, 37, 41, 0.98);
+                border-bottom-color: rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-dropdown {
+                background: #212529;
+            }
+
+            .mobile-toggle span {
+                background: #fff;
+            }
+
+            .dropdown-link {
+                color: #adb5bd;
+            }
+
+            .dropdown-link:hover {
+                background: #343a40;
+                color: #fff;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .universal-navbar {
+                display: none;
+            }
+
+            body {
+                margin-top: 0;
+            }
+        }
+
+        /* Accessibility improvements */
+        .nav-link:focus,
+        .btn:focus,
+        .dropdown-link:focus {
+            outline: 2px solid #2c5aa0;
+            outline-offset: 2px;
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+</head>
+<nav class="universal-navbar" id="universalNavbar"> <div class="nav-container"> <a href="home.html" class="logo">MediCare HMS</a> <div class="mobile-toggle" onclick="toggleNavDropdown()" id="mobileToggle"> <span></span> <span></span> <span></span> </div> <ul class="nav-menu"> <li><a href="home.html" class="nav-link">Home</a></li> <li><a href="appointment.html" class="nav-link">Appointments</a></li> <li><a href="patientmanagment.html" class="nav-link">Patients</a></li> <li><a href="doctormanagment.html" class="nav-link">Doctors</a></li> <li><a href="departmentmanagment.html" class="nav-link">Departments</a></li> <li><a href="hospitalcontroller.html" class="nav-link">Administration</a></li> <li><a href="insurrance.html" class="nav-link">Insurance</a></li> <div class="auth-buttons"> <a href="#" class="btn btn-login">Login</a> <a href="#" class="btn btn-register">Register</a> </div> </ul> </div> </nav>
+
+<body class="bg-gray-50 font-sans">
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white py-16 shadow-lg">
+        <div class="container mx-auto text-center px-4">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-wide drop-shadow-lg">Hospital Insurance Management</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto drop-shadow-md">Efficiently manage patient insurance policies with seamless backend integration and insightful dashboards.</p>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white shadow-sm sticky top-0 z-30">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center py-4">
+                <button id="tabAdd" class="px-6 py-3 font-semibold text-gray-700 hover:text-blue-600 border-b-4 border-transparent hover:border-blue-600 transition duration-300 tab-button active rounded-t-lg">Add New Insurance Policy</button>
+                <button id="tabView" class="px-6 py-3 font-semibold text-gray-700 hover:text-blue-600 border-b-4 border-transparent hover:border-blue-600 transition duration-300 tab-button ml-8 rounded-t-lg">View All Insurance Policies</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Tab Content 1: Add New Insurance -->
+        <section id="addInsuranceTab" class="tab-content bg-white rounded-lg shadow-lg p-8 mb-12 card-hover max-w-5xl mx-auto">
+            <h2 class="text-3xl font-semibold text-gray-800 mb-6 border-b-2 border-blue-600 pb-2">Add New Insurance Policy</h2>
+            <form id="insuranceForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="patientId" class="block text-gray-700 font-medium mb-2">Patient ID</label>
+                    <input type="number" id="patientId" name="patientId" required
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Enter patient ID" />
+                </div>
+                <div>
+                    <label for="policyNumber" class="block text-gray-700 font-medium mb-2">Policy Number</label>
+                    <input type="text" id="policyNumber" name="policyNumber" required
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Enter policy number" />
+                </div>
+                <div>
+                    <label for="providerName" class="block text-gray-700 font-medium mb-2">Provider Name</label>
+                    <input type="text" id="providerName" name="providerName" required
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Enter provider name" />
+                </div>
+                <div>
+                    <label for="coverageAmount" class="block text-gray-700 font-medium mb-2">Coverage Amount ($)</label>
+                    <input type="number" id="coverageAmount" name="coverageAmount" step="0.01" required
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" placeholder="Enter coverage amount" />
+                </div>
+                <div>
+                    <label for="validUntil" class="block text-gray-700 font-medium mb-2">Valid Until</label>
+                    <input type="date" id="validUntil" name="validUntil" required
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" />
+                </div>
+                <button type="submit"
+                        class="md:col-span-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-lg hover:shadow-xl mt-2">
+                    Add Insurance Policy
+                </button>
+            </form>
+            <div id="addInsuranceMessage" class="mt-6 text-center text-lg font-medium"></div>
+
+            <!-- Dashboard Summary -->
+            <div id="insuranceDashboard" class="mt-12 grid grid-cols-1 md:grid-cols-4 gap-6 text-white">
+                <div class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-lg p-6 shadow-lg flex flex-col items-center hover:scale-105 transform transition duration-300 cursor-default">
+                    <div class="text-5xl font-extrabold" id="totalPolicies">0</div>
+                    <div class="mt-2 text-xl tracking-wide">Total Policies</div>
+                </div>
+                <div class="bg-gradient-to-r from-purple-500 to-pink-600 rounded-lg p-6 shadow-lg flex flex-col items-center hover:scale-105 transform transition duration-300 cursor-default">
+                    <div class="text-5xl font-extrabold" id="activePolicies">0</div>
+                    <div class="mt-2 text-xl tracking-wide">Active Policies</div>
+                </div>
+                <div class="bg-gradient-to-r from-green-500 to-teal-600 rounded-lg p-6 shadow-lg hover:scale-105 transform transition duration-300 cursor-default">
+                    <div class="text-xl font-semibold mb-3 border-b border-white/50 pb-1">Top Providers</div>
+                    <ul id="topProviders" class="list-disc list-inside text-white text-lg font-medium"></ul>
+                </div>
+                <div class="bg-gradient-to-r from-yellow-500 to-orange-600 rounded-lg p-6 shadow-lg flex flex-col items-center hover:scale-105 transform transition duration-300 cursor-default">
+                    <div class="text-5xl font-extrabold" id="avgCoverage">$0</div>
+                    <div class="mt-2 text-xl tracking-wide">Avg. Coverage</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab Content 2: All Insurance Policies -->
+        <section id="viewInsuranceTab" class="tab-content bg-white rounded-lg shadow-lg p-8 card-hover max-w-7xl mx-auto hidden">
+            <h2 class="text-3xl font-semibold text-gray-800 mb-6 border-b-2 border-blue-600 pb-2">All Insurance Policies</h2>
+            <div class="overflow-x-auto rounded-lg border border-gray-300 shadow-sm">
+                <table id="insuranceTable" class="min-w-full table-auto border-collapse bg-white">
+                    <thead class="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider">Insurance ID</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider">Patient ID</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider">Policy Number</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider">Provider Name</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider">Coverage Amount</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider">Valid Until</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows will be populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-8 flex justify-center items-center space-x-4">
+                <button id="prevPage" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-5 rounded-lg transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm">
+                    Previous
+                </button>
+                <span id="pageInfo" class="text-lg font-medium"></span>
+                <button id="nextPage" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-5 rounded-lg transition duration-200 shadow-sm">
+                    Next
+                </button>
+            </div>
+            <div id="loadingSpinner" class="hidden flex justify-center items-center mt-8 space-x-4">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-4 border-blue-600"></div>
+                <span class="text-lg font-medium text-gray-700">Loading...</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="hero-bg text-white py-8 mt-16 shadow-inner">
+        <div class="container mx-auto text-center px-4">
+            <p class="text-sm md:text-base">&copy; 2023 Hospital Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>// Universal Navbar JavaScript - navbar.js
+
+// Namespace to avoid conflicts
+const HospitalNavbar = {
+    // Configuration
+    config: {
+        mobileBreakpoint: 768,
+        scrollThreshold: 50,
+        animationDuration: 300
+    },
+
+    // State management
+    state: {
+        isMobileMenuOpen: false,
+        isScrolled: false,
+        currentPage: ''
+    },
+
+    // Initialize navbar functionality
+    init() {
+        console.log('🏥 Hospital Navbar initialized');
+        this.bindEvents();
+        this.setActivePage();
+        this.handleInitialScroll();
+    },
+
+    // Bind all event listeners
+    bindEvents() {
+        // DOM loaded event
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => this.onDOMReady());
+        } else {
+            this.onDOMReady();
+        }
+
+        // Window events
+        window.addEventListener('scroll', this.throttle(this.handleScroll.bind(this), 16));
+        window.addEventListener('resize', this.debounce(this.handleResize.bind(this), 250));
+        window.addEventListener('beforeunload', this.handleBeforeUnload.bind(this));
+
+        // Keyboard events
+        document.addEventListener('keydown', this.handleKeydown.bind(this));
+        document.addEventListener('click', this.handleOutsideClick.bind(this));
+    },
+
+    // DOM ready handler
+    onDOMReady() {
+        this.setActivePage();
+        this.setupNavLinks();
+        this.setupMobileToggle();
+        this.setupAuthButtons();
+        this.addAccessibilityFeatures();
+    },
+
+    // Toggle mobile dropdown menu
+    toggleNavDropdown() {
+        const dropdown = document.getElementById('navDropdown');
+        const toggle = document.getElementById('mobileToggle');
+
+        if (!dropdown || !toggle) return;
+
+        this.state.isMobileMenuOpen = !this.state.isMobileMenuOpen;
+
+        if (this.state.isMobileMenuOpen) {
+            dropdown.classList.add('active');
+            toggle.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            this.trapFocus(dropdown);
+        } else {
+            dropdown.classList.remove('active');
+            toggle.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Announce to screen readers
+        this.announceToScreenReader(
+            this.state.isMobileMenuOpen ? 'Menu opened' : 'Menu closed'
+        );
+    },
+
+    // Handle login button click
+    handleLogin(event) {
+        event.preventDefault();
+        console.log('🔐 Login button clicked');
+
+        // Add loading state
+        const button = event.target;
+        const originalText = button.textContent;
+        button.textContent = 'Loading...';
+        button.disabled = true;
+
+        // Simulate login process (replace with your actual logic)
+        setTimeout(() => {
+            button.textContent = originalText;
+            button.disabled = false;
+
+            // Example: Redirect to login page or show login modal
+            alert('Login functionality - integrate with your authentication system');
+            // window.location.href = 'login.html';
+        }, 1000);
+    },
+
+    // Handle register button click
+    handleRegister(event) {
+        event.preventDefault();
+        console.log('📝 Register button clicked');
+
+        // Add loading state
+        const button = event.target;
+        const originalText = button.textContent;
+        button.textContent = 'Loading...';
+        button.disabled = true;
+
+        // Simulate registration process (replace with your actual logic)
+        setTimeout(() => {
+            button.textContent = originalText;
+            button.disabled = false;
+
+            // Example: Redirect to registration page or show registration modal
+            alert('Register functionality - integrate with your authentication system');
+            // window.location.href = 'register.html';
+        }, 1000);
+    },
+
+    // Highlight active page in navigation
+    setActivePage() {
+        const currentPage = this.getCurrentPageName();
+        const navLinks = document.querySelectorAll('.nav-link');
+        const dropdownLinks = document.querySelectorAll('.dropdown-link');
+
+        this.state.currentPage = currentPage;
+
+        // Clear all active states
+        [...navLinks, ...dropdownLinks].forEach(link => {
+            link.classList.remove('active');
+        });
+
+        // Set active state for current page
+        [...navLinks, ...dropdownLinks].forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPage || href === `./${currentPage}`) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            }
+        });
+    },
+
+    // Get current page name from URL
+    getCurrentPageName() {
+        let currentPage = window.location.pathname.split('/').pop();
+        if (!currentPage || currentPage === '') {
+            currentPage = 'index.html';
+        }
+        return currentPage;
+    },
+
+    // Handle navbar scroll effects
+    handleScroll() {
+        const navbar = document.querySelector('.universal-navbar');
+        if (!navbar) return;
+
+        const shouldBeScrolled = window.scrollY > this.config.scrollThreshold;
+
+        if (shouldBeScrolled !== this.state.isScrolled) {
+            this.state.isScrolled = shouldBeScrolled;
+
+            if (shouldBeScrolled) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        }
+    },
+
+    // Handle initial scroll state
+    handleInitialScroll() {
+        this.handleScroll();
+    },
+
+    // Handle window resize
+    handleResize() {
+        const dropdown = document.getElementById('navDropdown');
+        const toggle = document.getElementById('mobileToggle');
+
+        if (window.innerWidth > this.config.mobileBreakpoint) {
+            if (dropdown) dropdown.classList.remove('active');
+            if (toggle) toggle.classList.remove('active');
+            this.state.isMobileMenuOpen = false;
+            document.body.style.overflow = '';
+        }
+    },
+
+    // Handle before page unload
+    handleBeforeUnload() {
+        const navbar = document.querySelector('.universal-navbar');
+        if (navbar) {
+            navbar.style.position = 'fixed';
+            navbar.style.top = '0';
+            navbar.style.zIndex = '9999';
+        }
+    },
+
+    // Handle keyboard navigation
+    handleKeydown(event) {
+        switch (event.key) {
+            case 'Escape':
+                this.closeMobileMenu();
+                break;
+            case 'Tab':
+                this.handleTabNavigation(event);
+                break;
+        }
+    },
+
+    // Handle clicking outside mobile menu
+    handleOutsideClick(event) {
+        const dropdown = document.getElementById('navDropdown');
+        const toggle = document.getElementById('mobileToggle');
+        const navbar = document.querySelector('.universal-navbar');
+
+        if (this.state.isMobileMenuOpen && navbar && !navbar.contains(event.target)) {
+            this.closeMobileMenu();
+        }
+    },
+
+    // Close mobile menu
+    closeMobileMenu() {
+        const dropdown = document.getElementById('navDropdown');
+        const toggle = document.getElementById('mobileToggle');
+
+        if (dropdown) dropdown.classList.remove('active');
+        if (toggle) toggle.classList.remove('active');
+        this.state.isMobileMenuOpen = false;
+        document.body.style.overflow = '';
+    },
+
+    // Setup navigation links with enhanced functionality
+    setupNavLinks() {
+        const links = document.querySelectorAll('.nav-link, .dropdown-link');
+
+        links.forEach(link => {
+            link.addEventListener('click', (event) => {
+                this.handleNavLinkClick(event, link);
+            });
+
+            link.addEventListener('mouseenter', () => {
+                this.preloadPage(link.getAttribute('href'));
+            });
+        });
+    },
+
+    // Handle navigation link clicks
+    handleNavLinkClick(event, link) {
+        const href = link.getAttribute('href');
+
+        // Handle same-page anchors
+        if (href && href.startsWith('#')) {
+            event.preventDefault();
+            this.smoothScrollToElement(href);
+            return;
+        }
+
+        // Add transition effect for page navigation
+        if (href && href.endsWith('.html')) {
+            this.addPageTransitionEffect(link);
+        }
+
+        // Close mobile menu on link click
+        if (this.state.isMobileMenuOpen) {
+            setTimeout(() => this.closeMobileMenu(), 100);
+        }
+    },
+
+    // Setup mobile toggle functionality
+    setupMobileToggle() {
+        const toggle = document.getElementById('mobileToggle');
+        if (toggle) {
+            toggle.addEventListener('click', (event) => {
+                event.stopPropagation();
+                this.toggleNavDropdown();
+            });
+        }
+    },
+
+    // Setup authentication buttons
+    setupAuthButtons() {
+        const loginBtns = document.querySelectorAll('.btn-login');
+        const registerBtns = document.querySelectorAll('.btn-register');
+
+        loginBtns.forEach(btn => {
+            btn.addEventListener('click', this.handleLogin.bind(this));
+        });
+
+        registerBtns.forEach(btn => {
+            btn.addEventListener('click', this.handleRegister.bind(this));
+        });
+    },
+
+    // Add page transition effect
+    addPageTransitionEffect(link) {
+        link.style.opacity = '0.7';
+        link.classList.add('navbar-loading');
+
+        setTimeout(() => {
+            link.style.opacity = '1';
+            link.classList.remove('navbar-loading');
+        }, this.config.animationDuration);
+    },
+
+    // Smooth scroll to element
+    smoothScrollToElement(selector) {
+        const target = document.querySelector(selector);
+        if (target) {
+            const headerHeight = document.querySelector('.universal-navbar').offsetHeight;
+            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+
+            window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+            });
+        }
+    },
+
+    // Preload page for faster navigation
+    preloadPage(href) {
+        if (href && href.endsWith('.html') && !document.querySelector(`link[href="${href}"]`)) {
+            const link = document.createElement('link');
+            link.rel = 'prefetch';
+            link.href = href;
+            document.head.appendChild(link);
+        }
+    },
+
+    // Add accessibility features
+    addAccessibilityFeatures() {
+        // Add ARIA labels and roles
+        const navbar = document.querySelector('.universal-navbar');
+        if (navbar) {
+            navbar.setAttribute('role', 'navigation');
+            navbar.setAttribute('aria-label', 'Main navigation');
+        }
+
+        const toggle = document.getElementById('mobileToggle');
+        if (toggle) {
+            toggle.setAttribute('aria-label', 'Toggle mobile menu');
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        const dropdown = document.getElementById('navDropdown');
+        if (dropdown) {
+            dropdown.setAttribute('role', 'menu');
+        }
+    },
+
+    // Trap focus within mobile menu
+    trapFocus(element) {
+        const focusableElements = element.querySelectorAll(
+            'a, button, [tabindex]:not([tabindex="-1"])'
+        );
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        element.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab') {
+                if (event.shiftKey) {
+                    if (document.activeElement === firstElement) {
+                        event.preventDefault();
+                        lastElement.focus();
+                    }
+                } else {
+                    if (document.activeElement === lastElement) {
+                        event.preventDefault();
+                        firstElement.focus();
+                    }
+                }
+            }
+        });
+    },
+
+    // Handle tab navigation
+    handleTabNavigation(event) {
+        if (this.state.isMobileMenuOpen) {
+            // Tab navigation is handled by trapFocus
+            return;
+        }
+    },
+
+    // Announce to screen readers
+    announceToScreenReader(message) {
+        const announcement = document.createElement('div');
+        announcement.setAttribute('aria-live', 'polite');
+        announcement.setAttribute('aria-atomic', 'true');
+        announcement.className = 'sr-only';
+        announcement.textContent = message;
+
+        document.body.appendChild(announcement);
+
+        setTimeout(() => {
+            document.body.removeChild(announcement);
+        }, 1000);
+    },
+
+    // Utility: Throttle function
+    throttle(func, limit) {
+        let inThrottle;
+        return function() {
+            const args = arguments;
+            const context = this;
+            if (!inThrottle) {
+                func.apply(context, args);
+                inThrottle = true;
+                setTimeout(() => inThrottle = false, limit);
+            }
+        };
+    },
+
+    // Utility: Debounce function
+    debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+};
+
+// Global functions for backward compatibility and inline event handlers
+function toggleNavDropdown() {
+    HospitalNavbar.toggleNavDropdown();
+}
+
+function handleLogin() {
+    const event = { preventDefault: () => {}, target: event.target || document.querySelector('.btn-login') };
+    HospitalNavbar.handleLogin(event);
+}
+
+function handleRegister() {
+    const event = { preventDefault: () => {}, target: event.target || document.querySelector('.btn-register') };
+    HospitalNavbar.handleRegister(event);
+}
+
+// Initialize when script loads
+HospitalNavbar.init();
+
+// Export for module usage (if needed)
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = HospitalNavbar;
+}
+
+// Make available globally
+window.HospitalNavbar = HospitalNavbar;
+        const apiBaseUrl = 'http://localhost:9090/api/v1/patients'; // Adjust backend URL as needed
+
+        // Tab switching functionality
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                const targetTab = button.id;
+                tabContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+                if (targetTab === 'tabAdd') {
+                    document.getElementById('addInsuranceTab').classList.remove('hidden');
+                } else if (targetTab === 'tabView') {
+                    document.getElementById('viewInsuranceTab').classList.remove('hidden');
+                    loadInsurance(currentPage, pageSize);
+                }
+            });
+        });
+
+        // Add New Insurance Policy (POST Request)
+        document.getElementById('insuranceForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+           const insuranceRequest = {
+    patientId: Number(formData.get('patientId')),
+    policyNumber: formData.get('policyNumber'),
+    provider: formData.get('providerName'),  // Changed key name
+    // Remove coverageAmount if not needed in backend
+    validUntil: formData.get('validUntil')
+};
+
+            const messageDiv = document.getElementById('addInsuranceMessage');
+            messageDiv.textContent = '';
+            messageDiv.className = 'mt-4 text-center text-lg font-medium';
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/insurance`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(insuranceRequest)
+                });
+
+                if (response.ok) {
+                    await response.json();
+                    messageDiv.textContent = 'Insurance policy added successfully!';
+                    messageDiv.classList.add('text-green-600');
+                    e.target.reset();
+                    loadInsuranceDashboard();
+                    if (document.getElementById('viewInsuranceTab').classList.contains('hidden')) {
+                        loadInsurance(currentPage, pageSize);
+                    }
+                } else {
+                    const error = await response.text();
+                    throw new Error(error || 'Failed to add insurance policy');
+                }
+            } catch (error) {
+                messageDiv.textContent = 'Error: ' + error.message;
+                messageDiv.classList.add('text-red-600');
+            }
+        });
+
+        // Pagination Variables
+        let currentPage = 0;
+        const pageSize = 10;
+
+        // Load Insurance Policies (GET Request with Pagination)
+        async function loadInsurance(page, size) {
+            const tbody = document.querySelector('#insuranceTable tbody');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            loadingSpinner.classList.remove('hidden');
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/All/insurance?page=${page}&size=${size}`);
+                if (!response.ok) {
+                    throw new Error('Failed to fetch insurance data');
+                }
+
+                const insuranceList = await response.json();
+
+                tbody.innerHTML = '';
+
+                if (insuranceList.length === 0 && page > 0) {
+                    currentPage--;
+                    loadInsurance(currentPage, pageSize);
+                    return;
+                }
+
+                insuranceList.forEach(item => {
+                    const validUntilFormatted = item.validUntil ? new Date(item.validUntil).toLocaleDateString() : 'N/A';
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-gray-50 transition duration-200 cursor-default';
+                    tr.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${item.id || 'N/A'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${item.patientId || 'N/A'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${item.policyNumber || 'N/A'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${item.providerName || 'N/A'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$${(item.coverageAmount || 0).toFixed(2)}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${validUntilFormatted}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                document.getElementById('pageInfo').textContent = `Page ${page + 1}`;
+
+                document.getElementById('prevPage').disabled = page === 0;
+                document.getElementById('nextPage').disabled = insuranceList.length < size;
+            } catch (error) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-4 text-center text-red-600 font-semibold">Error loading data: ${error.message}</td></tr>`;
+            } finally {
+                loadingSpinner.classList.add('hidden');
+            }
+        }
+
+        // Pagination Event Listeners
+        document.getElementById('prevPage').addEventListener('click', () => {
+            if (currentPage > 0) {
+                currentPage--;
+                loadInsurance(currentPage, pageSize);
+            }
+        });
+
+        document.getElementById('nextPage').addEventListener('click', () => {
+            currentPage++;
+            loadInsurance(currentPage, pageSize);
+        });
+
+        // Load Insurance Dashboard Summary
+        async function loadInsuranceDashboard() {
+            try {
+                // Fetch a large number to get all policies for summary
+                const response = await fetch(`${apiBaseUrl}/All/insurance?page=0&size=1000`);
+                if (!response.ok) throw new Error('Failed to fetch insurance data');
+
+                const insuranceList = await response.json();
+
+                // Total policies
+                const total = insuranceList.length;
+                document.getElementById('totalPolicies').textContent = total;
+
+                // Active policies: count policies with validUntil in the future
+                const today = new Date();
+                const active = insuranceList.filter(ins => {
+                    if (!ins.validUntil) return false;
+                    const validDate = new Date(ins.validUntil);
+                    return validDate >= today;
+                }).length;
+                document.getElementById('activePolicies').textContent = active;
+
+                // Average coverage amount
+                const totalCoverage = insuranceList.reduce((sum, ins) => sum + (ins.coverageAmount || 0), 0);
+                const avgCoverage = total ? (totalCoverage / total) : 0;
+                document.getElementById('avgCoverage').textContent = `$${avgCoverage.toFixed(2)}`;
+
+                // Top 3 providers by count
+                const providerCount = {};
+                insuranceList.forEach(ins => {
+                    const provider = ins.providerName || 'Unknown';
+                    providerCount[provider] = (providerCount[provider] || 0) + 1;
+                });
+                const topProviders = Object.entries(providerCount)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 3);
+
+                const topProvidersUl = document.getElementById('topProviders');
+                topProvidersUl.innerHTML = '';
+                if (topProviders.length === 0) {
+                    topProvidersUl.innerHTML = '<li>No providers found</li>';
+                } else {
+                    topProviders.forEach(([provider, count]) => {
+                        const li = document.createElement('li');
+                        li.textContent = `${provider} (${count})`;
+                        topProvidersUl.appendChild(li);
+                    });
+                }
+            } catch (error) {
+                // If dashboard fails, clear or show error
+                document.getElementById('totalPolicies').textContent = 'N/A';
+                document.getElementById('activePolicies').textContent = 'N/A';
+                document.getElementById('avgCoverage').textContent = 'N/A';
+                document.getElementById('topProviders').innerHTML = '<li>Error loading data</li>';
+            }
+        }
+
+        // Initial dashboard load
+        loadInsuranceDashboard();
+    </script>
+</body>
+</html>
